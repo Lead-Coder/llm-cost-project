@@ -20,6 +20,8 @@ flowchart LR
 
 The user enters workloads manually or sends a maximum 3,000-character description to the API. The AI prompt asks only for structured extraction and marks inferred fields. The API checks IP rate limits and reserves a conservative $0.01 against the UTC daily budget before making an eight-second, 900-token-bounded request. The output is parsed as JSON and validated with Zod; a failed request or invalid response returns a manual fallback message. The UI presents the draft for review. Both browser and server calculate cost with deterministic TypeScript; the server recomputes before persisting.
 
+Routing defaults to 35% of requests as eligible for a small-model route. This is an editable scenario assumption, not an observed traffic share. The estimate compares the smallest listed model's token price for that task's input/output mix; the user should measure the easy-request share and test quality with their own evaluation set. Routed requests are kept outside the batch and repeated-prefix segments in the savings math.
+
 Saving a report creates a random public ID and stores workload lines plus the estimate. Leads are stored in a separate table keyed to the report. Public endpoints only select report columns, so email, company, role, and spend band are absent from public JSON. A dedicated route renders Open Graph and X card metadata and links to a generated SVG preview.
 
 ## Stack

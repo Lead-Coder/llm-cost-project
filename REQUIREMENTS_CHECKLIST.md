@@ -5,7 +5,7 @@ Source: full assignment text supplied by the user on 2026-12-16. Checklist is cu
 ## Product
 - [x] Multi-workload entry for six provider groups, request/token/task/quality/cache/batch/routing fields, local persistence, and editable values.
 - [x] Plain-English intake endpoint with structured output, Zod validation, inferred-field markers, user review before calculate, and manual fallback when the service is unavailable.
-- [x] Deterministic calculation for baseline, quality-constrained model selection, cache, batch, routing, and the assignment's 20% committed-capacity scenario; lever order and non-overlap are documented.
+- [x] Deterministic calculation for baseline, quality-constrained model selection, cache, batch, routing (editable 35% easy-traffic default), and the assignment's 20% committed-capacity scenario; lever order and non-overlap are documented.
 - [x] Result totals, annual savings, per-workload alternatives, task explanation, chart, low-savings state, and >$1,000/month Meterline CTA.
 - [x] Lead fields (email, optional company, role, spend band), PostgreSQL schema, email integration, IP limits, input limits, and conservative $5/day AI reservation.
 - [x] Random public report IDs, report-only public payload, Open Graph/X metadata route, and generated savings SVG.

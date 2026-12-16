@@ -29,7 +29,7 @@ export function calculate(workloads: Workload[], models = MODEL_SEED): Estimate 
       const normal = w.requests * w.batchShare * (w.inputTokens * recommended.input + w.outputTokens * recommended.output) / 1e6;
       levers.batch = Math.min(running, normal * (1 - recommended.batch)); running -= levers.batch;
     }
-    const small = candidates.find((m) => m.tier === "small");
+    const small = w.quality === "frontier" ? undefined : models.filter((m) => m.tier === "small").sort((a, b) => lineCost(w, a) - lineCost(w, b))[0];
     if (small && small.id !== recommended.id) {
       const before = w.inputTokens * recommended.input + w.outputTokens * recommended.output;
       const after = w.inputTokens * small.input + w.outputTokens * small.output;

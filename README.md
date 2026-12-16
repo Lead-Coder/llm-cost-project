@@ -39,7 +39,7 @@ Deploy `frontend` as a static Vite site and `backend` as a Node service, with a 
 1. **React + TypeScript + Vite.** It provides a responsive client calculator and a small static frontend; API keys and external service calls remain in a separate Express API.
 2. **PostgreSQL, not browser storage, for reports and leads.** Workload drafts stay in local storage for fast return visits, while public reports and contacts need durable server storage and private/public separation.
 3. **Deterministic math, no LLM recommendations.** An LLM only drafts structured intake. Code validates and rechecks every field; a user can always use the manual path.
-4. **Disjoint traffic segments for pricing levers.** Caching applies only to repeated-prefix tokens in non-batch traffic; routing applies only to easy traffic outside batch and repeated-prefix segments. Committed capacity is applied last as an explicit 20% assumption.
+4. **Disjoint traffic segments for pricing levers.** Caching applies only to repeated-prefix tokens in non-batch traffic; routing defaults to an editable 35% easy-request share outside batch and repeated-prefix segments. Committed capacity is applied last as an explicit 20% assumption.
 5. **Conservative public sharing.** A share ID stores only workloads and the estimate; contacts live in a separate table. The share preview does not expose the intake text or contact fields.
 
 ## Current limits

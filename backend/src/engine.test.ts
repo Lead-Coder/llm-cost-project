@@ -32,6 +32,11 @@ describe("deterministic cost engine", () => {
     const all = calculate([workload({ batchShare: 1 })], openAi);
     expect(all.lines[0].levers.batch).toBeGreaterThan(none.lines[0].levers.batch);
   });
+  it("routes the assumed easy share to a cheaper small model", () => {
+    const result = calculate([workload({ easyShare: .5 })]);
+    expect(result.lines[0].levers.routing).toBeGreaterThan(0);
+    expect(result.lines[0].explanation).toContain("50% of easy eligible requests");
+  });
   it("keeps cache and batch traffic disjoint to prevent double counting", () => {
     const mixed = calculate([workload({ repeatedPrefix: 1, batchShare: 1, easyShare: 1 })], openAi).lines[0];
     const batchOnly = calculate([workload({ repeatedPrefix: 0, batchShare: 1, easyShare: 0 })], openAi).lines[0];

@@ -4,11 +4,11 @@ Run everything from the repository root with `npm test`.
 
 | File | Tests | Coverage |
 |---|---:|---|
-| `backend/src/engine.test.ts` | 7 | Per-token monthly arithmetic; least-cost quality-compliant selection; frontier threshold; cache savings; batch savings; non-overlapping lever allocation; zero-volume floor. |
+| `backend/src/engine.test.ts` | 8 | Per-token monthly arithmetic; least-cost quality-compliant selection; frontier threshold; cache savings; batch savings; routing savings; non-overlapping lever allocation; zero-volume floor. |
 | `backend/src/intake.test.ts` | 3 | Accepts a valid typed draft; rejects unknown models and invalid task values; rejects out-of-range values and empty workload lists. |
 | `frontend/src/estimate.test.ts` | 3 | Browser estimate shape and non-negative totals; cache/batch/routing overlap guard; client-side input bounds. |
 
-Total: 13 automated tests, including seven deterministic engine cases, an explicit double-count prevention case, and three LLM output/schema validation cases. The backend and browser calculators are tested separately because they currently have parallel implementations; keeping them in sync is a known maintenance risk.
+Total: 14 automated tests, including eight deterministic engine cases, an explicit double-count prevention case, and three LLM output/schema validation cases. The backend and browser calculators are tested separately because they currently have parallel implementations; keeping them in sync is a known maintenance risk.
 
 Other checks:
 

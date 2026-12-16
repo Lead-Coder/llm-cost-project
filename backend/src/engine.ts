@@ -29,7 +29,7 @@ export function calculate(workloads: Workload[], catalog: Model[] = MODELS): Est
       levers.batch = Math.min(running, Math.max(0, standard - batch)); running -= levers.batch;
     }
     if (w.quality !== "frontier" && w.easyShare > 0) {
-      const small = eligible.find((m) => m.tier === "small");
+      const small = catalog.filter((m) => m.tier === "small").sort((a, b) => cost(w, a) - cost(w, b))[0];
       if (small && small.id !== recommended.id) {
       // Route only the remaining easy traffic that was neither batched nor cached.
       const volume = w.requests * w.easyShare * (1 - w.batchShare) * (1 - w.repeatedPrefix);
@@ -42,7 +42,7 @@ export function calculate(workloads: Workload[], catalog: Model[] = MODELS): Est
     return {
       workload: w, currentCost: baseline, optimizedCost: Math.max(0, running), recommended, alternatives,
       levers,
-      explanation: recommended.id === current.id ? "This model meets the selected quality bar at the lowest eligible estimate." : `For ${w.task.replace("_", " ")}, this lower-cost model meets the selected quality tier in the cited public benchmark mapping. Validate with your own eval set before switching.`
+      explanation: `${recommended.id === current.id ? "This model meets the selected quality bar at the lowest eligible estimate." : `For ${w.task.replace("_", " ")}, this lower-cost model meets the selected quality tier in the cited public benchmark mapping.`}${levers.routing > 0 ? ` The routing scenario sends ${Math.round(w.easyShare * 100)}% of easy eligible requests to ${catalog.filter((m) => m.tier === "small").sort((a, b) => cost(w, a) - cost(w, b))[0].name}; validate this quality trade-off with your own eval set.` : " Validate model changes against your own eval set before switching."}`
     };
   });
   const currentTotal = lines.reduce((s, l) => s + l.currentCost, 0);
