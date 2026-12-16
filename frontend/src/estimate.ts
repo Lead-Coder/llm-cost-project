@@ -4,7 +4,14 @@ const emptyLever = (): Lever => ({ downgrade: 0, caching: 0, batch: 0, routing: 
 const lineCost = (w: Workload, m: Model) => w.requests * (w.inputTokens * m.input + w.outputTokens * m.output) / 1e6;
 const qualityScore = (m: Model, q: Quality) => q === "frontier" ? (m.tier === "frontier" ? 3 : 0) : q === "good" ? (m.tier === "small" ? 1 : 2) : 1;
 export function calculate(workloads: Workload[], models = MODEL_SEED): Estimate {
+  if (workloads.length < 1 || workloads.length > 12) throw new Error("Add between 1 and 12 workload lines.");
   const lines = workloads.map((w) => {
+    if (!w.name.trim() || w.name.length > 80 || !Number.isFinite(w.requests) || w.requests < 0 || w.requests > 1e9 ||
+      !Number.isFinite(w.inputTokens) || w.inputTokens < 0 || w.inputTokens > 2e6 ||
+      !Number.isFinite(w.outputTokens) || w.outputTokens < 0 || w.outputTokens > 2e6 ||
+      [w.repeatedPrefix, w.batchShare, w.easyShare].some((n) => !Number.isFinite(n) || n < 0 || n > 1)) {
+      throw new Error("Check workload names, volumes, token counts, and percentages before calculating.");
+    }
     const current = models.find((m) => m.id === w.modelId);
     if (!current) throw new Error(`Unknown model ${w.modelId}`);
     const threshold = w.quality === "frontier" ? 3 : w.quality === "good" ? 2 : 1;

@@ -15,4 +15,8 @@ describe("browser estimate", () => {
     expect(result.levers.caching).toBe(0);
     expect(result.levers.routing).toBe(0);
   });
+  it("rejects workload volumes outside the documented limits", () => {
+    const w = { ...DEFAULT_WORKLOAD(), id: "test", requests: 1_000_000_001 };
+    expect(() => calculate([w])).toThrow("Check workload names");
+  });
 });

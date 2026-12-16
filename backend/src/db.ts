@@ -1,5 +1,5 @@
 import pg from "pg";
-const pool = process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: false } : undefined }) : null;
+const pool = process.env.DATABASE_URL ? new pg.Pool({ connectionString: process.env.DATABASE_URL, ssl: process.env.NODE_ENV === "production" ? { rejectUnauthorized: true } : undefined }) : null;
 export function databaseReady(): boolean { return Boolean(pool); }
 
 export async function createReport(report: { id: string; workloads: unknown; estimate: unknown }) {
